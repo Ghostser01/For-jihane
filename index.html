@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Jihane 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      color: white;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 15px;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      font-weight: 300;
+      margin-bottom: 25px;
+    }
+
+    #message {
+      font-size: 1.4em;
+      margin-top: 20px;
+      display: none;
+      line-height: 1.6;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #ff4d79;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ffe6ec;
+    }
+
+    /* Hearts */
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 24px;
+      animation: float 5s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-800px) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div>
+    <h1>💖 Jihane El Hachimi 💖</h1>
+    <h2>This is for you… from Haitam Serrafa 💌</h2>
+
+    <button id="btn">Open My Heart 💝</button>
+
+    <div id="message">
+      <p>
+        Dear Jihane,<br><br>
+
+        You make my days brighter and my smile bigger 😊<br>
+        Every moment with you feels special ✨<br><br>
+
+        I just wanted to say…<br>
+        <strong>Will you be my Valentine? 💕</strong><br><br>
+
+        — With all my heart,<br>
+        Haitam ❤️
+      </p>
+    </div>
+  </div>
+
+  <!-- Music -->
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5dc708abf7.mp3?filename=romantic-piano-114024.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Create hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = 20 + Math.random() * 30 + "px";
+      heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+
+    // Button
+    const btn = document.getElementById("btn");
+    const msg = document.getElementById("message");
+    const music = document.getElementById("music");
+
+    btn.addEventListener("click", () => {
+      msg.style.display = "block";
+      btn.style.display = "none";
+      music.play();
+    });
+  </script>
+
+</body>
+</html>
